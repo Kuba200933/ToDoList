@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+</head>
+<body>
+    <h1>ToDo Lista</h1>
+    <h2>Dodaj zadanie</h2>
+
+    <form method="post" action="/new">
+        <input type="text" name="title" placeholder="Tytuł" required><br>
+        <textarea name="description" placeholder="Opis" required></textarea><br>
+        <select name="status">
+            <option>do zrobienia</option>
+            <option>robione</option>
+            <option>zrobione</option>
+        </select>
+
+        <button type="submit">Dodaj</button>
+    </form>
+
+    <hr>
+
+    <h2>Wszystkie zadania</h2>
+
+    <% allTasks.forEach(task => { %>
+
+        <form method="POST" action="/edit/<%= task._id %>">
+
+            <input type="text" name="title" value="<%= task.title %>" required><br>
+            <textarea name="description" required><%= task.description %></textarea><br>
+            <select name="status">
+                <option <%= task.status === 'do zrobienia' ? 'selected' : '' %>>do zrobienia</option>
+                <option <%= task.status === 'robione' ? 'selected' : '' %>>robione</option>
+                <option <%= task.status === 'zrobione' ? 'selected' : '' %>>zrobione</option>
+            </select>
+
+            <button type="submit">Zapisz zmiany</button>
+        </form>
+
+        <form method="POST" action="/delete/<%= task._id %>">
+            <button type="submit">Usuń</button>
+        </form>
+
+        <hr>
+    <% }) %>
+</body>
+</html>
